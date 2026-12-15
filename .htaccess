@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule ^Gallery/?$ Gallery.html [NC,L]

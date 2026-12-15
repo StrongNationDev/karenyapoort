@@ -16,6 +16,7 @@
       rel="stylesheet"
     >
     <link rel="stylesheet" href="style.css">
+    <script src="media-manifest.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -40,14 +41,17 @@
           <a href="#top">Home</a>
           <a href="#gallery">Gallery</a>
           <a href="#youtube">YouTube</a>
-          <a href="#legal">Legal</a>
         </nav>
       </div>
     </header>
 
     <main id="main">
+      <section class="official-media-notice" aria-label="Official media notice">
+        <p>This is the official media publication of Karen Yapoort ENCARNACION. Please note there is no connection between this domain and the Instagram account @yapoort, except for our shared YouTube handle: <a href="https://www.youtube.com/@yapoort" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@yapoort</a></p>
+      </section>
+
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-image" role="img" aria-label="Editorial fashion portrait placeholder"></div>
+        <div class="hero-image" role="img" aria-label="Portrait from the Karen Yapoort media archive"></div>
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow hero-eyebrow">A life in the spotlight</p>
@@ -102,24 +106,11 @@
             <p class="section-aside">A curated editorial moodboard<br>Social post count: 2,625+ (as supplied)</p>
           </div>
           <div class="gallery-grid">
-            <figure class="gallery-item gallery-tall reveal">
-              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85" alt="Editorial portrait placeholder in warm light" loading="lazy">
-              <figcaption><span>01</span> A study in light</figcaption>
-            </figure>
-            <figure class="gallery-item gallery-offset reveal">
-              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85" alt="Fashion portrait placeholder with a minimal background" loading="lazy">
-              <figcaption><span>02</span> Quiet confidence</figcaption>
-            </figure>
-            <figure class="gallery-item gallery-square reveal">
-              <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Contemporary fashion editorial placeholder" loading="lazy">
-              <figcaption><span>03</span> Modern silhouette</figcaption>
-            </figure>
-            <figure class="gallery-item gallery-wide reveal">
-              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85" alt="Fashion editorial placeholder in a dramatic setting" loading="lazy">
-              <figcaption><span>04</span> The art of presence</figcaption>
-            </figure>
           </div>
-          <p class="gallery-disclaimer">Editorial placeholders only. These images are not representations of Karen Yapoort.</p>
+          <div class="gallery-actions">
+            <a class="button button-outline" href="/Gallery" data-gallery-route>View Album <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="gallery-disclaimer">Original media collected from the project archive. Metadata is shown only when embedded in the source file.</p>
         </div>
       </section>
 
@@ -160,38 +151,6 @@
         <p class="partner-disclaimer">Names and links are presented for reference only; partnership or endorsement is not implied.</p>
       </section>
 
-      <section class="legal-section" id="legal" aria-labelledby="legal-title">
-        <div class="section-wrap legal-wrap">
-          <div class="legal-intro reveal">
-            <p class="eyebrow">Clarity &amp; rights</p>
-            <h2 id="legal-title">Respect for<br><em>intellectual property.</em></h2>
-            <p>Transparent information matters. No registration details or authorization documents were supplied for this concept page.</p>
-          </div>
-          <div class="legal-card reveal">
-            <div class="legal-card-top">
-              <span class="legal-emblem" aria-hidden="true">©</span>
-              <span class="eyebrow">Notice · 2026</span>
-            </div>
-            <h3>Intellectual Property Rights</h3>
-            <dl class="legal-status">
-              <div>
-                <dt>Trademark registration</dt>
-                <dd><span class="status-dot"></span>Not verified <span class="status-detail">Serial number not provided</span></dd>
-              </div>
-              <div>
-                <dt>Copyright registration</dt>
-                <dd><span class="status-dot"></span>Not verified <span class="status-detail">Registration number not provided</span></dd>
-              </div>
-            </dl>
-            <p class="legal-statement">
-              The use of a name, likeness, or social media content on this page does not establish
-              ownership, authorization, affiliation, or endorsement. Rights remain with their
-              respective owners unless documented otherwise.
-            </p>
-            <a class="legal-contact" href="mailto:legal@karenyapoort.com">Rights inquiries <span>legal@karenyapoort.com</span></a>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -199,7 +158,6 @@
         <a class="footer-brand" href="#top">KAREN YAPOORT<span>Digital Portfolio</span></a>
         <p class="footer-note">A portrait of style, ambition, and a life in the spotlight.</p>
         <div class="social-links" aria-label="Social channels">
-          <a href="https://www.instagram.com/yapoort/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
           <a href="https://www.youtube.com/@yapoort" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
           <a href="https://www.tiktok.com/@yapoort" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TK</a>
         </div>
