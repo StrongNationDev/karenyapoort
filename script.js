@@ -21,40 +21,6 @@ if (menuButton && navigation) {
 const revealElements = document.querySelectorAll(".reveal");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function extractArchiveDate(item) {
-  const filenameMatch = item.name.match(/(?:^|[-_])((?:19|20)\d{2})[-_.]?(\d{2})[-_.]?(\d{2})(?:[-_.]|$)/);
-  if (filenameMatch) {
-    const [, year, month, day] = filenameMatch;
-    const parsed = new Date(Number(year), Number(month) - 1, Number(day));
-    if (!Number.isNaN(parsed.getTime())) {
-      return parsed;
-    }
-  }
-
-  const fallback = new Date(item.creationTimestamp);
-  return Number.isNaN(fallback.getTime()) ? null : fallback;
-}
-
-function formatArchiveDate(item) {
-  const date = extractArchiveDate(item);
-  if (!date) return "Archive date unavailable";
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "2-digit"
-  }).format(date);
-}
-
-function metadataText(item) {
-  const archiveDate = `Archive date: ${formatArchiveDate(item)}`;
-  if (item.type === "video") {
-    return `MP4 · ${archiveDate}`;
-  }
-  const camera = item.camera || "Camera not embedded";
-  const lens = item.lens || "Lens not embedded";
-  return `${camera} · ${lens} · ${archiveDate}`;
-}
-
 function createArchiveMedia(item, index) {
   const figure = document.createElement("figure");
   figure.className = "archive-media";
@@ -66,14 +32,14 @@ function createArchiveMedia(item, index) {
     video.loop = true;
     video.playsInline = true;
     video.preload = "metadata";
-    video.title = metadataText(item);
+    video.title = `Original video archive item ${index + 1}`;
     figure.appendChild(video);
   } else {
     const image = document.createElement("img");
     image.src = item.src;
     image.alt = `Original media archive item ${index + 1}`;
     image.loading = "lazy";
-    image.title = metadataText(item);
+    image.title = `Original media archive item ${index + 1}`;
     figure.appendChild(image);
   }
 
@@ -81,10 +47,7 @@ function createArchiveMedia(item, index) {
   caption.className = "media-caption";
   const number = document.createElement("strong");
   number.textContent = String(index + 1).padStart(2, "0");
-  const details = document.createElement("span");
-  details.className = "media-source-label";
-  details.textContent = metadataText(item);
-  caption.append(number, details);
+  caption.appendChild(number);
   figure.appendChild(caption);
   return figure;
 }
